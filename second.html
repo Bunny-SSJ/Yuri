@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>CrossWordEz</title>
+    <link rel="stylesheet" href="second.css">
+</head>
+<body>
+
+<div class="game-wrapper">
+    <div class="game-header">
+        <h1>CruciSborras</h1>
+        <p>Buona fortuna a completare le parole(tanto per te sarà semplice)</p>
+    </div>
+
+    <div class="game-layout">
+        <div class="grid-container">
+            <div id="crosswordGrid" class="crossword-grid"></div>
+        </div>
+
+        <div class="clues-container">
+            <div class="clues-title">INDOVINELLI</div>
+            <div id="cluesList" class="clues-list"></div>
+        </div>
+    </div>
+
+    <div id="prizeModal" class="prize-modal" style="display: none;">
+        <div class="prize-content">
+            <h2>Hai sbloccato il premio(merda...)</h2>
+            <p style="color: azure;">Il codice Vip è: </p>
+            <div class="prize-code">061010</div>
+            <p style="color: azure;">tsk, ecco ora sono fottuto</p>
+            <button id="closePrizeBtn" class="close-prize">Closesso</button>
+        </div>
+    </div>
+
+    <div class="home-footer">
+        <button id="homeBtn" class="home-btn">Lobby</button>
+    </div>
+</div>
+
+<script src="second.js"></script>
+</body>
+</html>

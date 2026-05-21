@@ -1,0 +1,312 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffe4ec, #ffd0e0, #ffc0d4);
+    font-family: 'Segoe UI', 'Poppins', 'Georgia', serif;
+    padding: 1rem;
+}
+
+.game-wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: rgba(255, 250, 245, 0.92);
+    border-radius: 2rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+}
+
+.game-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.game-header h1 {
+    font-size: clamp(1.4rem, 6vw, 2rem);
+    color: #c2185b;
+    font-weight: 600;
+}
+
+.game-header p {
+    color: #ad4c7a;
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
+}
+
+/* LAYOUT PRINCIPALE */
+.game-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+/* GRIGLIA */
+.grid-container {
+    flex: 2;
+    min-width: 260px;
+    overflow-x: auto;
+    background: #fff9f5;
+    border-radius: 1.5rem;
+    padding: 0.8rem;
+}
+
+.crossword-grid {
+    display: flex;
+    justify-content: center;
+}
+
+.grid-table {
+    border-collapse: collapse;
+    background: white;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.grid-cell {
+    width: 52px;
+    height: 52px;
+    border: 1.5px solid #e0a0b8;
+    text-align: center;
+    background: white;
+}
+
+.grid-cell.black {
+    background: #3a2a2f;
+    border-color: #5a3a44;
+}
+
+.grid-cell.black::before {
+    content: "■";
+    color: #6a4a54;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.grid-cell input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+    text-transform: uppercase;
+    background: transparent;
+    color: #b33b6e;
+    outline: none;
+    caret-color: #ff80a5;
+}
+
+.grid-cell input:focus {
+    background: #ffeef4;
+    box-shadow: inset 0 0 0 2px #ff80a5;
+}
+
+/* CELLULA COMPLETATA (verde) */
+.grid-cell.completed {
+    background: #c8e6c9;
+}
+.grid-cell.completed input {
+    color: #2e7d32;
+}
+
+/* CELLULA MAGICA (illuminata) */
+.grid-cell.magic-glow {
+    background: radial-gradient(circle, #ffd966, #ffaa22);
+    box-shadow: 0 0 15px #ffcc44;
+    animation: magicPulse 0.4s ease;
+}
+.grid-cell.magic-glow input {
+    color: #1e1e2c;
+    text-shadow: 0 0 2px white;
+}
+
+@keyframes magicPulse {
+    0% { transform: scale(0.95); opacity: 0.7; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* INDOVINELLI */
+.clues-container {
+    flex: 1;
+    min-width: 250px;
+    background: #1e1a2c;
+    border-radius: 1.5rem;
+    padding: 1.2rem;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.clues-title {
+    color: #ffcc99;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 1rem;
+    letter-spacing: 1px;
+}
+
+.clues-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.clue-item {
+    background: #2a2538;
+    padding: 0.7rem;
+    border-radius: 1rem;
+    border-left: 3px solid #ffaa66;
+}
+
+.clue-number {
+    color: #ffaa66;
+    font-weight: bold;
+    font-size: 0.7rem;
+}
+
+.clue-text {
+    color: #ffeedd;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    margin-top: 0.2rem;
+}
+
+.clue-status {
+    margin-top: 0.3rem;
+    font-size: 0.7rem;
+    color: #ffaa66;
+}
+
+/* PREMIO MODALE */
+.prize-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.prize-content {
+    background: linear-gradient(145deg, #1e1a2c, #0f0c1a);
+    border-radius: 2rem;
+    padding: 2rem;
+    text-align: center;
+    max-width: 380px;
+    width: 85%;
+    animation: borderRGB 1.5s infinite;
+    border: 2px solid;
+}
+
+@keyframes borderRGB {
+    0% { border-color: #ff3399; box-shadow: 0 0 20px #ff3399; }
+    33% { border-color: #33ffcc; box-shadow: 0 0 20px #33ffcc; }
+    66% { border-color: #ffcc33; box-shadow: 0 0 20px #ffcc33; }
+    100% { border-color: #ff3399; box-shadow: 0 0 20px #ff3399; }
+}
+
+.prize-content h2 {
+    color: #ffd966;
+    font-size: 1.5rem;
+}
+
+.prize-code {
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: 4px;
+    background: linear-gradient(45deg, #ff3399, #ffcc33, #33ffcc, #ff3399);
+    background-size: 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 2s infinite;
+    margin: 0.8rem 0;
+}
+
+@keyframes shine {
+    0% { background-position: 0%; }
+    100% { background-position: 100%; }
+}
+
+.close-prize {
+    background: #ffaa66;
+    border: none;
+    padding: 0.4rem 1.2rem;
+    border-radius: 2rem;
+    font-weight: bold;
+    margin-top: 0.8rem;
+    cursor: pointer;
+}
+
+.close-prize:hover {
+    background: #ffcc88;
+}
+
+/* BOTTONE HOME */
+.home-footer {
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+.home-btn {
+    background: linear-gradient(95deg, #c2185b, #8b1543);
+    border: none;
+    padding: 0.6rem 1.8rem;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: white;
+    border-radius: 2rem;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 4px 12px rgba(139, 21, 67, 0.3);
+}
+
+.home-btn:hover {
+    transform: scale(1.03);
+    background: linear-gradient(95deg, #d62c6e, #a01a4e);
+}
+
+/* RESPONSIVE TELEFONO */
+@media (max-width: 700px) {
+    .game-wrapper {
+        padding: 1rem;
+    }
+    .grid-cell {
+        width: 38px;
+        height: 38px;
+    }
+    .grid-cell input {
+        font-size: 1.1rem;
+    }
+    .clue-text {
+        font-size: 0.7rem;
+    }
+    .prize-code {
+        font-size: 1.5rem;
+        letter-spacing: 2px;
+    }
+}
+
+@media (max-width: 480px) {
+    .grid-cell {
+        width: 32px;
+        height: 32px;
+    }
+    .grid-cell input {
+        font-size: 0.9rem;
+    }
+}

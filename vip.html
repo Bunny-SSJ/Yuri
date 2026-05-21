@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <title>mi faro di canne</title>
+    <link rel="stylesheet" href="vip.css">
+</head>
+<body>
+
+<div class="particles-container" id="particlesContainer"></div>
+
+<div id="pinModal" class="pin-modal">
+    <div class="pin-card">
+        <div class="pin-lock"></div>
+        <h2>ACCESSO VIP</h2>
+        <p>Inserisci il codice segreto</p>
+        <div class="pin-display" id="pinDisplay">______</div>
+        <div class="pin-numpad" id="pinNumpad">
+        </div>
+        <div class="pin-actions">
+            <button id="pinClearBtn" class="pin-clear">CANCELLA TUTTO EH DAJE</button>
+            <button id="pinEnterBtn" class="pin-enter">CAZZO E' ENTRATO</button>
+        </div>
+        <div class="pin-error" id="pinError"></div>
+    </div>
+</div>
+
+<div class="vip-container" id="vipContainer" style="display: none;">
+    <div class="vip-header">
+        <div class="vip-icon"></div>
+        <h1>Sotteratemi vi prego</h1>
+        <div class="vip-icon"></div>
+    </div>
+
+    <div class="vip-paper">
+        <div class="vip-content" id="vipContent"></div>
+        <div class="cursor-blink" id="cursor">|</div>
+    </div>
+
+    <div class="button-container">
+        <button class="home-btn" id="homeBtn">lobby</button>
+    </div>
+</div>
+
+<script src="vip.js"></script>
+</body>
+</html>
